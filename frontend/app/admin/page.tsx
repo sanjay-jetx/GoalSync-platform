@@ -394,7 +394,7 @@ export default function AdminDashboard() {
                     tickFormatter={v => `${v}%`}
                   />
                   <RTooltip
-                    formatter={(v: any, name: string) => [`${v}${name.includes('Progress') ? '%' : ''}`, name]}
+                    formatter={(v: any, name: any) => [`${v}${name?.includes('Progress') ? '%' : ''}`, name]}
                     contentStyle={{ borderRadius: 10, border: '1px solid #e8ddd2', boxShadow: '0 8px 24px rgba(92,61,30,0.12)', fontSize: 13 }}
                     labelStyle={{ color: '#3b2210', fontWeight: 700 }}
                   />
@@ -439,7 +439,7 @@ export default function AdminDashboard() {
                     ))}
                   </Pie>
                   <RTooltip
-                    formatter={(v: any, name: string) => [v, name]}
+                    formatter={(v: any, name: any) => [v, name]}
                     contentStyle={{ borderRadius: 10, border: '1px solid #e8ddd2', fontSize: 13 }}
                     labelStyle={{ color: '#3b2210', fontWeight: 700 }}
                   />

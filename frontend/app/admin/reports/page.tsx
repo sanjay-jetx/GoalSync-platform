@@ -521,7 +521,7 @@ export default function AdminReports() {
                     tickFormatter={v => `${v}%`}
                   />
                   <Tooltip
-                    formatter={(v: any, name: string) => [`${v}${name === 'avgProgress' ? '%' : ''}`, name === 'avgProgress' ? 'Avg Progress' : 'Locked Goals']}
+                    formatter={(v: any, name: any) => [`${v}${name === 'avgProgress' ? '%' : ''}`, name === 'avgProgress' ? 'Avg Progress' : 'Locked Goals']}
                     contentStyle={{ borderRadius: 10, border: '1px solid #E1D4C2', fontSize: 13 }}
                   />
                   <Legend iconType="circle" iconSize={10} wrapperStyle={{ fontSize: 12 }} />

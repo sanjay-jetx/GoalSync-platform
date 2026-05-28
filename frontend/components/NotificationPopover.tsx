@@ -179,7 +179,7 @@ export default function NotificationPopover({ role }: { role: 'employee' | 'mana
   ), [notifications, unreadCount, handleMarkAllRead, handleNotifClick, markRead, role, router]);
 
   return (
-    <Popover content={content} trigger="click" open={visible} onOpenChange={setVisible} placement="bottomRight" overlayStyle={{ width: 380 }} styles={{ body: { padding: 0, borderRadius: 12, overflow: 'hidden' } }}>
+    <Popover content={content} trigger="click" open={visible} onOpenChange={setVisible} placement="bottomRight" overlayStyle={{ width: 380 }} styles={{ content: { padding: 0, borderRadius: 12, overflow: 'hidden' } }}>
       <Badge count={unreadCount} className="pulse-badge" overflowCount={9} styles={{ indicator: { background: '#6E473B' } }}>
         <Button type="text" icon={<BellOutlined style={{ fontSize: 20, color: '#291C0E' }} />} style={{ width: 40, height: 40 }} />
       </Badge>

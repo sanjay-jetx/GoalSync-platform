@@ -252,7 +252,7 @@ export default function AdminOverview() {
                 style={{ width: 240 }}
               />
               <Tooltip title="Refresh">
-                <Button icon={<ReloadOutlined />} onClick={fetchData} />
+                <Button icon={<ReloadOutlined />} onClick={() => fetchData(true)} />
               </Tooltip>
             </div>
           }

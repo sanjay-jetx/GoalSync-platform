@@ -124,7 +124,7 @@ export async function sendPasswordResetEmail(to: string, name: string, otp: stri
 export async function sendGoalSubmittedEmail(
   managerEmail: string, managerName: string,
   employeeName: string, goalTitle: string, goalId: string
-): Promise<string | null> {
+): Promise<SendResult> {
   const reviewUrl = `${APP}/manager/approvals`;
   const body = `
     <p style="margin:0 0 6px;font-size:16px;color:#2d1a0a;font-weight:700;">Hello, ${managerName} 👋</p>
@@ -148,7 +148,7 @@ export async function sendGoalSubmittedEmail(
 export async function sendGoalApprovedEmail(
   employeeEmail: string, employeeName: string,
   managerName: string, goalTitle: string
-): Promise<string | null> {
+): Promise<SendResult> {
   const goalUrl = `${APP}/employee/goals`;
   const body = `
     <p style="margin:0 0 6px;font-size:16px;color:#2d1a0a;font-weight:700;">Great news, ${employeeName}! 🎉</p>
@@ -169,7 +169,7 @@ export async function sendGoalApprovedEmail(
 export async function sendGoalRejectedEmail(
   employeeEmail: string, employeeName: string,
   managerName: string, goalTitle: string, reason: string, isRework = false
-): Promise<string | null> {
+): Promise<SendResult> {
   const goalUrl = `${APP}/employee/goals`;
   const actionLabel = isRework ? 'Sent for Rework 🔄' : 'Rejected ❌';
   const actionColor = isRework ? '#5A4A6A' : '#7A3A30';
@@ -192,7 +192,7 @@ export async function sendGoalRejectedEmail(
 // ── 5. Access Request Approved → notify new user ─────────────────────────────
 export async function sendAccessApprovedEmail(
   userEmail: string, userName: string, tempPassword: string, role: string
-): Promise<string | null> {
+): Promise<SendResult> {
   const loginUrl = `${APP}/login`;
   const body = `
     <p style="margin:0 0 6px;font-size:16px;color:#2d1a0a;font-weight:700;">Welcome to GoalSync, ${userName}! 🎉</p>
@@ -216,7 +216,7 @@ export async function sendAccessApprovedEmail(
 export async function sendCheckinReminderEmail(
   employeeEmail: string, employeeName: string,
   goalTitle: string, quarter: string, dueDate: string
-): Promise<string | null> {
+): Promise<SendResult> {
   const checkinUrl = `${APP}/employee/goals`;
   const body = `
     <p style="margin:0 0 6px;font-size:16px;color:#2d1a0a;font-weight:700;">Hello, ${employeeName} 👋</p>
@@ -238,7 +238,7 @@ export async function sendEscalationAlertEmail(
   recipientEmail: string, recipientName: string,
   employeeName: string, department: string,
   reason: string, escalationLevel: number, daysOverdue: number
-): Promise<string | null> {
+): Promise<SendResult> {
   const dashUrl = `${APP}/admin/escalations`;
   const levelLabel = escalationLevel === 3 ? '🚨 Level 3 — HR Action Required' : escalationLevel === 2 ? '🔔 Level 2 — Manager Notified' : '⚠️ Level 1 — Employee Reminder';
   const severity = escalationLevel === 3 ? '#7A3A30' : escalationLevel === 2 ? '#7A6040' : '#A78D78';

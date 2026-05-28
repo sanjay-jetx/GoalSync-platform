@@ -23,7 +23,7 @@ function GoalHealthScore({ goal }: { goal: Goal }) {
   return (
     <div style={{ textAlign: 'center' }}>
       <div style={{ position: 'relative', display: 'inline-block' }}>
-        <Progress type="circle" percent={clipped} size={52} strokeColor={color} size={8}
+        <Progress type="circle" percent={clipped} size={52} strokeColor={color} strokeWidth={8}
           format={() => <span style={{ fontSize: 12, fontWeight: 800, color }}>{clipped}</span>} />
       </div>
       <div style={{ fontSize: 10, fontWeight: 700, color, marginTop: 2 }}>{label}</div>
